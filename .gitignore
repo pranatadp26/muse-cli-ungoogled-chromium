@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+build/
+uv.lock
+
+# Local secrets and state (never commit)
+cookies.txt
+agent-cookies.json
+config.json
+tokens.json
+*.har
+
+# OS
+.DS_Store
+
+# Firebase local cache
+.firebase/
+
+# OpenTUI app dependencies
+node_modules/
