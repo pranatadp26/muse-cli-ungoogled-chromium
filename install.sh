@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# muse-cli installer: CLI (from PyPI, via uv) + agent skill. No browser needed afterwards.
-# Usage: curl -fsSL https://raw.githubusercontent.com/nikships/muse-cli/main/install.sh | bash
+# muse-cli installer: CLI (from this fork, via uv) + agent skill. No browser needed afterwards.
+# Usage: curl -fsSL https://raw.githubusercontent.com/pranatadp26/muse-cli-ungoogled-chromium/main/install.sh | bash
 set -u
 
-REPO_URL="${MUSE_CLI_REPO:-https://github.com/nikships/muse-cli.git}"
-RAW_URL="${MUSE_CLI_RAW:-https://raw.githubusercontent.com/nikships/muse-cli/main}"
+REPO_URL="${MUSE_CLI_REPO:-https://github.com/pranatadp26/muse-cli-ungoogled-chromium.git}"
+RAW_URL="${MUSE_CLI_RAW:-https://raw.githubusercontent.com/pranatadp26/muse-cli-ungoogled-chromium/main}"
 SKILL_DIR="${MUSE_CLI_SKILLS:-$HOME/.agents/skills}"
 BIN_NAME="muse-cli"   # 'muse' clashes with Muse Code, don't use it
 LEGACY_BIN="${MUSE_CLI_BIN:-$HOME/bin}/$BIN_NAME"
@@ -20,11 +20,11 @@ if ! command -v uv >/dev/null; then
 fi
 command -v uv >/dev/null || fail "uv not found after install"
 
-echo "installing $BIN_NAME with uv"
-if ! uv tool install --upgrade muse-cli; then
-  echo "PyPI install failed, installing from $REPO_URL"
-  uv tool install --upgrade "git+$REPO_URL" || fail "uv tool install failed"
-fi
+echo "installing $BIN_NAME with uv (from $REPO_URL)"
+# Install from this fork, not from PyPI: PyPI hosts the upstream muse-cli
+# without Ungoogled Chromium support, and `muse-cli update` would replace
+# this fork with upstream. Re-run this installer to update the fork.
+uv tool install --upgrade "git+$REPO_URL" || fail "uv tool install failed"
 
 # Older installers wrote a launcher into ~/bin that runs a git checkout's
 # cli.py; it would shadow the new command and break once the checkout updates.
@@ -60,7 +60,14 @@ if [ "$(uname -s)" = "Darwin" ]; then
   echo "    chmod 600 ~/.config/muse-cli/cookies.txt"
   echo "    $BIN_NAME status"
 else
-  echo "Chrome shares its cookies after you turn on remote debugging"
+  echo "Ungoogled Chromium (recommended on Linux):"
+  echo "  1. Log in at https://muse.ai/ in Ungoogled Chromium."
+  echo "  2. $BIN_NAME auth export --browser ungoogled-chromium"
+  echo "     Success looks like:"
+  echo "       saved N muse.ai cookies to ~/.config/muse-cli/cookies.txt (from ungoogled-chromium (Default))"
+  echo "  3. $BIN_NAME status"
+  echo
+  echo "If that fails, Chrome shares its cookies after you turn on remote debugging"
   echo "in the window where you are logged in to muse.ai."
   echo
   if command -v agent-browser >/dev/null 2>&1; then
@@ -111,10 +118,9 @@ else
   echo "    $BIN_NAME status"
 fi
 echo
-echo "Full write-up: https://github.com/nikships/muse-cli#log-in-once"
+echo "Full write-up: https://github.com/pranatadp26/muse-cli-ungoogled-chromium#log-in-once"
 echo
-echo "Updates: in a terminal, $BIN_NAME notices a newer PyPI release once a day."
-echo "Upgrade with: $BIN_NAME update"
+echo "Updates: do NOT use '$BIN_NAME update' (it pulls upstream from PyPI and would replace this fork). Re-run this installer to update the fork."
 case ":$PATH:" in
   *":$BIN_DIR:"*) ;;
   *) echo "NOTE: $BIN_DIR is not on your PATH; run 'uv tool update-shell' or use $BIN_DIR/$BIN_NAME" ;;

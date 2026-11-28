@@ -44,19 +44,19 @@ and `muse-cli goals`, then reports back.
 ## Quick Start
 
 ```bash
-uv tool install muse-cli      # or: pipx install muse-cli   /   pip install muse-cli
+curl -fsSL https://raw.githubusercontent.com/pranatadp26/muse-cli-ungoogled-chromium/main/install.sh | bash
 ```
 
-The command is `muse-cli`. The name `muse` belongs to Muse Code on many machines.
+That installs this fork (with Ungoogled Chromium support) via `uv` and copies the agent skill to `~/.agents/skills/muse-cli`. The command is `muse-cli`. The name `muse` belongs to Muse Code on many machines.
 
-Want the agent skill too? The installer sets up the CLI and copies the skill
-to `~/.agents/skills/muse-cli`:
+Or install directly from this repo:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nikships/muse-cli/main/install.sh | bash
+uv tool install --from https://github.com/pranatadp26/muse-cli-ungoogled-chromium muse-cli
+# or: pipx install git+https://github.com/pranatadp26/muse-cli-ungoogled-chromium.git
 ```
 
-Upgrade with `muse-cli update`. It also refreshes the agent skill if you installed one (the skill ships inside the package, so it always matches the CLI). `muse-cli update --skill` refreshes or installs just the skill, with no package upgrade, which is handy after `pip` or `pipx` installs. In a terminal it also checks PyPI once a day and, when a newer release exists, prints that command on stderr. It does not upgrade itself. Set `MUSE_NO_UPDATE_CHECK=1` to silence the notice. The check stays quiet when output is piped or `CI` is set. Remove with `uv tool uninstall muse-cli`.
+Do NOT use `uv tool install muse-cli` or `muse-cli update`: those pull the upstream package from PyPI, without Ungoogled Chromium support, and would replace this fork. Re-run the installer above to update the fork. Remove with `uv tool uninstall muse-cli`.
 
 Logging in is a separate one-time step. On a Mac it is one command, run after
 you have logged in at https://muse.ai/ in your browser. Follow
